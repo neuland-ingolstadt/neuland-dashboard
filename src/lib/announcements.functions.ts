@@ -37,6 +37,8 @@ function toCoreAnnouncement(
 		priority: data.priority,
 		url: data.url || null,
 		imageUrl: data.imageUrl || null,
+		dismissible: data.dismissible,
+		icon: data.icon,
 	};
 }
 
@@ -60,6 +62,8 @@ function toDashboardAnnouncement(
 		platform: announcement.platforms,
 		userKind: announcement.userKinds,
 		imageUrl: announcement.imageUrl ?? null,
+		dismissible: announcement.dismissible ?? true,
+		icon: announcement.icon ?? "INFO",
 	};
 }
 

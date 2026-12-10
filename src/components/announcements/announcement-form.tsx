@@ -9,6 +9,13 @@ import { Button } from "#/components/ui/button";
 import { Checkbox } from "#/components/ui/checkbox";
 import { Input } from "#/components/ui/input";
 import { Label } from "#/components/ui/label";
+import {
+	Select,
+	SelectContent,
+	SelectItem,
+	SelectTrigger,
+	SelectValue,
+} from "#/components/ui/select";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "#/components/ui/tabs";
 import {
 	createAnnouncementFn,
@@ -17,7 +24,11 @@ import {
 } from "#/lib/announcements.functions";
 import { formatUserError } from "#/lib/format-user-error";
 import { uploadImageFn } from "#/lib/images.functions";
-import { PLATFORM_OPTIONS, USER_KIND_OPTIONS } from "#/lib/labels";
+import {
+	ANNOUNCEMENT_ICON_OPTIONS,
+	PLATFORM_OPTIONS,
+	USER_KIND_OPTIONS,
+} from "#/lib/labels";
 import {
 	type Announcement,
 	type NewAnnouncement,
@@ -27,6 +38,7 @@ import { cn } from "#/lib/utils";
 
 const PLATFORMS = PLATFORM_OPTIONS;
 const USER_KINDS = USER_KIND_OPTIONS;
+const ICONS = ANNOUNCEMENT_ICON_OPTIONS;
 
 function toDatetimeLocalValue(value: Date | string | undefined): string {
 	if (!value) return "";
@@ -75,6 +87,8 @@ export function AnnouncementForm({
 			platform: announcement?.platform ?? ["ANDROID", "IOS", "WEB", "WEB_DEV"],
 			userKind: announcement?.userKind ?? ["STUDENT", "EMPLOYEE", "GUEST"],
 			imageUrl: announcement?.imageUrl ?? null,
+			dismissible: announcement?.dismissible ?? true,
+			icon: announcement?.icon ?? "INFO",
 		},
 	});
 
@@ -94,11 +108,13 @@ export function AnnouncementForm({
 		return Boolean(touched);
 	}
 
-	const [title, description, imageUrl, url] = form.watch([
+	const [title, description, imageUrl, url, icon, dismissible] = form.watch([
 		"title",
 		"description",
 		"imageUrl",
 		"url",
+		"icon",
+		"dismissible",
 	]);
 
 	function toggleArrayValue<T extends string>(
@@ -274,6 +290,45 @@ export function AnnouncementForm({
 					</div>
 				</section>
 
+				<section className="grid gap-4 sm:grid-cols-2">
+					<div className="space-y-2">
+						<Label htmlFor="icon">Icon</Label>
+						<Select
+							value={form.watch("icon")}
+							onValueChange={(value) =>
+								form.setValue("icon", value as NewAnnouncement["icon"], {
+									shouldValidate: true,
+								})
+							}
+						>
+							<SelectTrigger id="icon">
+								<SelectValue placeholder="Icon wählen" />
+							</SelectTrigger>
+							<SelectContent>
+								{ICONS.map((option) => (
+									<SelectItem key={option.value} value={option.value}>
+										{option.label}
+									</SelectItem>
+								))}
+							</SelectContent>
+						</Select>
+					</div>
+					<div className="flex items-end pb-2">
+						<div className="flex items-center gap-2 text-sm">
+							<Checkbox
+								id="dismissible"
+								checked={form.watch("dismissible")}
+								onCheckedChange={(checked) =>
+									form.setValue("dismissible", checked === true, {
+										shouldValidate: true,
+									})
+								}
+							/>
+							<label htmlFor="dismissible">Schließbar durch Nutzer</label>
+						</div>
+					</div>
+				</section>
+
 				<section className="space-y-3">
 					<Label>Plattformen *</Label>
 					<div className="flex flex-wrap gap-4">
@@ -444,14 +499,28 @@ export function AnnouncementForm({
 
 					<TabsContent value="de">
 						<AnnouncementPreviewCard
-							formData={{ title, description, imageUrl, url }}
+							formData={{
+								title,
+								description,
+								imageUrl,
+								url,
+								icon,
+								dismissible,
+							}}
 							displayLanguage="de"
 						/>
 					</TabsContent>
 
 					<TabsContent value="en">
 						<AnnouncementPreviewCard
-							formData={{ title, description, imageUrl, url }}
+							formData={{
+								title,
+								description,
+								imageUrl,
+								url,
+								icon,
+								dismissible,
+							}}
 							displayLanguage="en"
 						/>
 					</TabsContent>

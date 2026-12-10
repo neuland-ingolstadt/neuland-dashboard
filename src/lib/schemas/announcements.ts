@@ -71,6 +71,8 @@ export const announcementSchema = z.object({
 		message: "Bitte wählen Sie mindestens eine Benutzergruppe aus",
 	}),
 	imageUrl: z.string().nullable(),
+	dismissible: z.boolean().default(true),
+	icon: z.enum(["INFO", "WARNING", "CRITICAL"]).default("INFO"),
 });
 
 export const updateAnnouncementSchema = announcementSchema;
