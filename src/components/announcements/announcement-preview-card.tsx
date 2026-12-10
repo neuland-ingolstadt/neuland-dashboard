@@ -1,18 +1,34 @@
-import { AlertTriangle, Megaphone } from "lucide-react";
+import { AlertOctagon, AlertTriangle, Megaphone, X } from "lucide-react";
 import { useEffect, useState } from "react";
 import { Card, CardContent, CardHeader, CardTitle } from "#/components/ui/card";
 import type { NewAnnouncement } from "#/lib/schemas/announcements";
+import { cn } from "#/lib/utils";
 
 type AnnouncementPreviewCardProps = {
 	formData: Partial<NewAnnouncement>;
 	displayLanguage: "de" | "en";
 };
 
+const ICON_META = {
+	INFO: {
+		Icon: Megaphone,
+		className: "bg-primary/10 text-primary",
+	},
+	WARNING: {
+		Icon: AlertTriangle,
+		className: "bg-amber-500/10 text-amber-600",
+	},
+	CRITICAL: {
+		Icon: AlertOctagon,
+		className: "bg-red-500/10 text-red-600",
+	},
+} as const;
+
 export function AnnouncementPreviewCard({
 	formData,
 	displayLanguage,
 }: AnnouncementPreviewCardProps) {
-	const { title, description, imageUrl, url } = formData;
+	const { title, description, imageUrl, url, icon, dismissible } = formData;
 	const [imageError, setImageError] = useState(false);
 
 	// biome-ignore lint/correctness/useExhaustiveDependencies: reset error when image URL changes
@@ -23,17 +39,30 @@ export function AnnouncementPreviewCard({
 	const currentTitle = title?.[displayLanguage] || "Titel Vorschau";
 	const currentDescription =
 		description?.[displayLanguage] || "Beschreibung Vorschau...";
+	const iconMeta = ICON_META[icon ?? "INFO"];
+	const PreviewIcon = iconMeta.Icon;
 
 	return (
 		<Card className="w-full max-w-md">
 			<CardHeader>
 				<div className="flex items-center gap-3">
-					<div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-primary/10 text-primary">
-						<Megaphone size={20} />
+					<div
+						className={cn(
+							"flex h-9 w-9 shrink-0 items-center justify-center rounded-full",
+							iconMeta.className,
+						)}
+					>
+						<PreviewIcon size={20} />
 					</div>
 					<CardTitle className="flex-1 text-base font-semibold leading-tight">
 						{currentTitle}
 					</CardTitle>
+					{dismissible !== false ? (
+						<span className="text-muted-foreground" title="Schließbar">
+							<X size={16} aria-hidden />
+							<span className="sr-only">Schließbar</span>
+						</span>
+					) : null}
 				</div>
 			</CardHeader>
 			<CardContent className="-mt-2">

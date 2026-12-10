@@ -14,6 +14,12 @@ export const USER_KIND_OPTIONS = [
 	{ value: "GUEST" as const, label: "Gast" },
 ];
 
+export const ANNOUNCEMENT_ICON_OPTIONS = [
+	{ value: "INFO" as const, label: "Info" },
+	{ value: "WARNING" as const, label: "Warnung" },
+	{ value: "CRITICAL" as const, label: "Kritisch" },
+];
+
 const PLATFORM_LABELS: Record<Announcement["platform"][number], string> =
 	Object.fromEntries(PLATFORM_OPTIONS.map((o) => [o.value, o.label])) as Record<
 		Announcement["platform"][number],
