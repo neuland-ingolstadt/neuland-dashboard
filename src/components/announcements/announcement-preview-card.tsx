@@ -1,4 +1,4 @@
-import { AlertOctagon, AlertTriangle, Info, Megaphone, X } from "lucide-react";
+import { AlertOctagon, AlertTriangle, Megaphone, X } from "lucide-react";
 import { useEffect, useState } from "react";
 import { Card, CardContent, CardHeader, CardTitle } from "#/components/ui/card";
 import type { NewAnnouncement } from "#/lib/schemas/announcements";
@@ -11,7 +11,7 @@ type AnnouncementPreviewCardProps = {
 
 const ICON_META = {
 	INFO: {
-		Icon: Info,
+		Icon: Megaphone,
 		className: "bg-primary/10 text-primary",
 	},
 	WARNING: {
@@ -39,10 +39,7 @@ export function AnnouncementPreviewCard({
 	const currentTitle = title?.[displayLanguage] || "Titel Vorschau";
 	const currentDescription =
 		description?.[displayLanguage] || "Beschreibung Vorschau...";
-	const iconMeta = ICON_META[icon ?? "INFO"] ?? {
-		Icon: Megaphone,
-		className: "bg-primary/10 text-primary",
-	};
+	const iconMeta = ICON_META[icon ?? "INFO"];
 	const PreviewIcon = iconMeta.Icon;
 
 	return (
