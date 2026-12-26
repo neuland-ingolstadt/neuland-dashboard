@@ -57,7 +57,7 @@
 		"zod": "3.25.76"
 	},
 	"devDependencies": {
-		"@biomejs/biome": "2.6.10",
+		"@biomejs/biome": "2.6.12",
 		"@tanstack/router-cli": "1.168.2",
 		"@types/bun": "1.5.0",
 		"@types/node": "26.6.12",
